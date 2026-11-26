@@ -137,23 +137,3 @@ Attack probability: 86.29%
 Only the 17 most important features are asked; the remaining model features are set to the training median
 (numeric) / most frequent value (categorical). `--csv` mode accepts all columns of the dataset.
 
-## 7. Limitations (mention in your report / viva)
-
-* UNSW-NB15 is a *simulated* lab dataset; real-world traffic differs, so real deployment needs fresh data.
-* The saved model is a binary classifier (normal / attack). Multi-class attack-family classification
-  (the dataset's `attack_cat` column) is a natural extension.
-* Class imbalance of attack families: rare families have fewer examples (class weights / SMOTE could be tried).
-* The prediction on hand-typed values is only as good as the values supplied; it is an educational demo,
-  not a production IDS.
-
-## 8. Quick viva answers
-
-* **Why Random Forest usually wins?** An ensemble of many decorrelated trees: captures non-linear feature
-  interactions, lower variance than one tree, robust to unscaled/skewed features.
-* **Why stratified split / CV?** Keeps the normal : attack proportion identical in every fold / split.
-* **Why not accuracy only?** With imbalance, accuracy can look high while attacks are missed; recall and the
-  confusion matrix show the real detection ability.
-* **What does GridSearchCV do?** Tries every combination of the listed hyper-parameters with 5-fold CV and
-  keeps the best by the chosen score (F1 of the attack class).
-* **What is data leakage here?** Using columns that reveal the answer (e.g. `attack_cat`) or identify a
-  single connection (IPs, ports, timestamps) - the model would look perfect but fail on new traffic.
